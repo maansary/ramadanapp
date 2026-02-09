@@ -1,0 +1,1282 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>رمضان المبارك | تطبيق روحاني</title>
+  <style>
+    :root {
+      --bg: #0f1a1a;
+      --bg-2: #102d2a;
+      --card: #142a28;
+      --accent: #f0c36a;
+      --accent-2: #2cc7a5;
+      --text: #f7f3e8;
+      --muted: #c8c2b3;
+      --danger: #ff7a7a;
+      --shadow: rgba(0, 0, 0, 0.35);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Amiri", "Noto Naskh Arabic", "Cairo", "Scheherazade New", serif;
+      background: radial-gradient(1200px 700px at 80% -10%, #234a43, transparent 60%),
+                  radial-gradient(800px 600px at 10% 10%, #1b2f2d, transparent 55%),
+                  linear-gradient(180deg, var(--bg) 0%, #0c1414 100%);
+      color: var(--text);
+      min-height: 100vh;
+    }
+    .ticker {
+      position: sticky;
+      z-index: 10;
+      top: 0;
+      background: linear-gradient(90deg, rgba(240,195,106,0.18), rgba(44,199,165,0.18));
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+      overflow: hidden;
+      height: 42px;
+      display: flex;
+      align-items: center;
+      backdrop-filter: blur(6px);
+    }
+    .ticker.bottom {
+      position: sticky;
+      bottom: 0;
+      top: auto;
+      border-bottom: none;
+      border-top: 1px solid rgba(255,255,255,0.08);
+    }
+    .ticker-track {
+      display: inline-flex;
+      gap: 40px;
+      white-space: nowrap;
+      padding-left: 100%;
+      animation: ticker-move 22s linear infinite;
+      font-size: 15px;
+      color: var(--text);
+    }
+    .ticker-track span {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .ticker-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--accent);
+      display: inline-block;
+    }
+    @keyframes ticker-move {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-100%); }
+    }
+    .container {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 32px 20px 80px;
+    }
+    .info-widget {
+      margin: 18px 0 24px;
+      padding: 16px;
+      border-radius: 18px;
+      background: linear-gradient(140deg, rgba(36,61,56,0.9), rgba(20,42,40,0.9));
+      border: 1px solid rgba(255,255,255,0.08);
+      box-shadow: 0 14px 32px var(--shadow);
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 12px;
+    }
+    .info-box {
+      padding: 12px;
+      border-radius: 12px;
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(255,255,255,0.06);
+    }
+    .info-box .label {
+      font-size: 13px;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+    .info-box .value {
+      font-size: 16px;
+      color: var(--text);
+      font-weight: 700;
+      line-height: 1.6;
+    }
+    .info-flip {
+      position: relative;
+      height: 92px;
+      perspective: 800px;
+      cursor: pointer;
+    }
+    .info-flip .card-inner {
+      position: absolute;
+      inset: 0;
+      border-radius: 12px;
+      transition: transform 0.6s ease;
+      transform-style: preserve-3d;
+    }
+    .info-flip:hover .card-inner,
+    .info-flip.flipped .card-inner {
+      transform: rotateY(180deg);
+    }
+    .info-flip .card-face {
+      position: absolute;
+      inset: 0;
+      padding: 12px;
+      border-radius: 12px;
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(255,255,255,0.06);
+      backface-visibility: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 6px;
+    }
+    .info-flip .card-face.back {
+      transform: rotateY(180deg);
+      background: rgba(44,199,165,0.18);
+      border: 1px solid rgba(44,199,165,0.35);
+      color: var(--text);
+    }
+    header {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 24px;
+      align-items: center;
+      margin-bottom: 28px;
+    }
+    .hero {
+      padding: 28px;
+      border-radius: 24px;
+      background: linear-gradient(135deg, #1b2f2c 0%, #183330 60%, #1f3f3a 100%);
+      box-shadow: 0 18px 40px var(--shadow);
+      position: relative;
+      overflow: hidden;
+    }
+    .hero::after {
+      content: "";
+      position: absolute;
+      width: 260px;
+      height: 260px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(240,195,106,0.35), transparent 60%);
+      top: -80px;
+      left: -60px;
+    }
+    .hero h1 {
+      margin: 0 0 10px;
+      font-size: 36px;
+      letter-spacing: 0.5px;
+    }
+    .hero p {
+      margin: 0 0 16px;
+      color: var(--muted);
+      line-height: 1.8;
+    }
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-top: 16px;
+    }
+    .stat {
+      padding: 12px;
+      border: 1px solid rgba(240,195,106,0.2);
+      border-radius: 14px;
+      text-align: center;
+      background: rgba(15, 26, 26, 0.45);
+      backdrop-filter: blur(3px);
+    }
+    .stat-flip {
+      position: relative;
+      height: 68px;
+      perspective: 700px;
+      cursor: pointer;
+      overflow: hidden;
+    }
+    .stat-inner {
+      position: absolute;
+      inset: 0;
+      border-radius: 14px;
+      transition: transform 0.6s ease;
+      transform-style: preserve-3d;
+    }
+    .stat-flip:hover .stat-inner,
+    .stat-flip.flipped .stat-inner {
+      transform: rotateY(180deg);
+    }
+    .stat-face {
+      position: absolute;
+      inset: 0;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      gap: 4px;
+      backface-visibility: hidden;
+    }
+    .stat-face.back {
+      transform: rotateY(180deg);
+      color: var(--muted);
+      font-size: 14px;
+    }
+    .stat b {
+      display: block;
+      font-size: 18px;
+      color: var(--accent);
+      margin-bottom: 6px;
+    }
+    .lantern {
+      padding: 24px;
+      border-radius: 24px;
+      background: linear-gradient(160deg, #142220 0%, #1a3c36 100%);
+      border: 1px solid rgba(44,199,165,0.2);
+      box-shadow: 0 12px 28px var(--shadow);
+    }
+    .lantern h2 {
+      margin: 0 0 12px;
+      font-size: 24px;
+    }
+    .lantern ul {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: grid;
+      gap: 10px;
+    }
+    .lantern li {
+      margin: 0;
+    }
+    .lantern-card {
+      position: relative;
+      height: 74px;
+      perspective: 700px;
+    }
+    .lantern-card .card-inner {
+      position: absolute;
+      inset: 0;
+      border-radius: 12px;
+      transition: transform 0.6s ease;
+      transform-style: preserve-3d;
+    }
+    .lantern-card:hover .card-inner,
+    .lantern-card.flipped .card-inner {
+      transform: rotateY(180deg);
+    }
+    .lantern-card .card-face {
+      position: absolute;
+      inset: 0;
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.04);
+      color: var(--muted);
+      backface-visibility: hidden;
+      display: flex;
+      align-items: center;
+      line-height: 1.7;
+    }
+    .lantern-card .card-face.back {
+      transform: rotateY(180deg);
+      background: rgba(240,195,106,0.18);
+      color: var(--text);
+      border: 1px solid rgba(240,195,106,0.28);
+    }
+    .section {
+      margin-top: 28px;
+      padding: 24px;
+      border-radius: 20px;
+      background: var(--card);
+      box-shadow: 0 16px 36px var(--shadow);
+      border: 1px solid rgba(255,255,255,0.05);
+    }
+    .section h3 {
+      margin: 0 0 14px;
+      font-size: 24px;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 14px;
+    }
+    .card {
+      position: relative;
+      height: 190px;
+      perspective: 900px;
+    }
+    .card-inner {
+      position: absolute;
+      inset: 0;
+      border-radius: 14px;
+      transition: transform 0.6s ease;
+      transform-style: preserve-3d;
+    }
+    .card:hover .card-inner,
+    .card.flipped .card-inner {
+      transform: rotateY(180deg);
+    }
+    .card-face {
+      position: absolute;
+      inset: 0;
+      padding: 14px;
+      border-radius: 14px;
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(255,255,255,0.06);
+      backface-visibility: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 8px;
+    }
+    .card-face h4 {
+      margin: 0 0 6px;
+      color: var(--accent);
+      font-size: 18px;
+    }
+    .card-face p {
+      margin: 0;
+      color: var(--muted);
+      line-height: 1.7;
+    }
+    .card-face.back {
+      transform: rotateY(180deg);
+      background: rgba(44,199,165,0.12);
+      border: 1px solid rgba(44,199,165,0.35);
+    }
+    .card-hint {
+      position: absolute;
+      bottom: 10px;
+      left: 12px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .checklist {
+      display: grid;
+      gap: 10px;
+    }
+    .item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: rgba(0,0,0,0.2);
+      padding: 10px 12px;
+      border-radius: 12px;
+    }
+    .item input {
+      width: 18px;
+      height: 18px;
+      accent-color: var(--accent);
+    }
+    .progress {
+      height: 10px;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.08);
+      overflow: hidden;
+      margin-top: 10px;
+    }
+    .progress span {
+      display: block;
+      height: 100%;
+      background: linear-gradient(90deg, var(--accent), var(--accent-2));
+      width: 0;
+      transition: width 0.3s ease;
+    }
+    .quran-plan {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 10px;
+    }
+    .day-card {
+      position: relative;
+      height: 150px;
+      perspective: 900px;
+      cursor: pointer;
+    }
+    .day-card .card-inner {
+      position: absolute;
+      inset: 0;
+      border-radius: 12px;
+      transition: transform 0.6s ease;
+      transform-style: preserve-3d;
+    }
+    .day-card:hover .card-inner,
+    .day-card.active .card-inner {
+      transform: rotateY(180deg);
+    }
+    .day-card.zoomed {
+      transform: scale(1.32);
+      z-index: 3;
+    }
+    .day-card .card-face {
+      position: absolute;
+      inset: 0;
+      padding: 12px;
+      border-radius: 12px;
+      background: rgba(240,195,106,0.14);
+      color: var(--text);
+      backface-visibility: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 6px;
+      border: 1px solid rgba(240,195,106,0.2);
+    }
+    .day-card .card-face.front {
+      background-repeat: no-repeat;
+      background-position: left bottom;
+      background-size: 70% auto;
+    }
+    .day-card .card-face.back {
+      transform: rotateY(180deg);
+      background: rgba(44,199,165,0.2);
+      border: 1px solid rgba(44,199,165,0.35);
+      color: var(--text);
+    }
+    .day-card .day-title {
+      font-size: 16px;
+      font-weight: 700;
+    }
+    .day-card .day-text {
+      font-size: 14px;
+      color: var(--muted);
+      line-height: 1.6;
+    }
+    .day-card .card-face.back .day-text {
+      color: var(--text);
+    }
+    .day-card .day-hint {
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 10px;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.06);
+      color: var(--muted);
+      font-size: 14px;
+    }
+    .stories {
+      display: grid;
+      gap: 12px;
+    }
+    .story {
+      padding: 14px;
+      border-radius: 14px;
+      background: rgba(255,255,255,0.03);
+      border-right: 3px solid var(--accent);
+    }
+    .story h4 { margin: 0 0 6px; }
+    .story p { margin: 0; color: var(--muted); line-height: 1.8; }
+    .note {
+      padding: 12px 14px;
+      border-radius: 12px;
+      background: rgba(255,255,255,0.05);
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.7;
+      border: 1px dashed rgba(240,195,106,0.4);
+    }
+    .footer {
+      margin-top: 24px;
+      text-align: center;
+      color: var(--muted);
+    }
+    @media (max-width: 900px) {
+      header { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body id="top">
+  <div class="ticker">
+    <div class="ticker-track">
+      <span><i class="ticker-dot"></i>رمضان شهر الرحمة والمغفرة</span>
+      <span><i class="ticker-dot"></i>هدف اليوم: ورد قرآن + صدقة صغيرة</span>
+      <span><i class="ticker-dot"></i>اجعل الدعاء رفيق ساعاتك</span>
+      <span><i class="ticker-dot"></i>القليل المستمر خير من الكثير المنقطع</span>
+    </div>
+  </div>
+  <div class="container">
+    <div style="display:flex; gap:10px; flex-wrap:wrap; align-items:center;">
+      <a href="#" id="refreshLink" class="pill" style="margin: 6px 0 16px; width: fit-content; text-decoration: none; color: inherit;">Inspired by Mohamed Ansary</a>
+      <a href="https://www.facebook.com/mohamedansary1972" target="_blank" rel="noopener" class="pill" style="margin: 6px 0 16px; width: fit-content; text-decoration: none; color: inherit;">Facebook</a>
+      <a href="https://www.youtube.com/@MohamedAnsary" target="_blank" rel="noopener" class="pill" style="margin: 6px 0 16px; width: fit-content; text-decoration: none; color: inherit;">YouTube</a>
+      <a href="#" id="logoRefresh" class="pill" style="margin: 6px 0 16px; width: fit-content; text-decoration: none; color: inherit; padding: 6px 10px;">
+        <svg width="32" height="32" viewBox="0 0 64 64" aria-label="Ramadan logo" role="img" style="display:block;">
+          <defs>
+            <linearGradient id="moonGlow" x1="0" x2="1" y1="0" y2="1">
+              <stop offset="0%" stop-color="#f0c36a"/>
+              <stop offset="100%" stop-color="#2cc7a5"/>
+            </linearGradient>
+          </defs>
+          <circle cx="32" cy="32" r="30" fill="rgba(255,255,255,0.04)" stroke="rgba(240,195,106,0.35)" stroke-width="2"/>
+          <path d="M41 12c-7 2-12 9-12 18 0 9 5 16 12 18-10 3-21-3-24-13-3-10 2-21 12-25 4-2 8-2 12 2z" fill="url(#moonGlow)"/>
+          <path d="M20 44c6 4 18 4 24 0" stroke="rgba(240,195,106,0.7)" stroke-width="2" fill="none" stroke-linecap="round"/>
+          <path d="M32 18l2 4 4 1-4 2-1 4-2-4-4-1 4-2z" fill="#f0c36a"/>
+        </svg>
+      </a>
+    </div>
+    <section class="info-widget" aria-label="ملخص اليوم">
+      <div class="info-flip" id="infoDoneFlip">
+        <div class="card-inner">
+          <div class="card-face front">
+            <div class="label">تاريخ اليوم</div>
+            <div class="value" id="todayDate">--</div>
+          </div>
+          <div class="card-face back">
+            <div class="label">تذكير اليوم</div>
+            <div class="value" id="todayReminder">ذكر الله يطمئن القلب</div>
+          </div>
+        </div>
+      </div>
+      <div class="info-flip" id="infoQuranFlip">
+        <div class="card-inner">
+          <div class="card-face front">
+            <div class="label">هدف اليوم</div>
+            <div class="value" id="todayGoal">ورد قرآن + صدقة صغيرة</div>
+          </div>
+          <div class="card-face back">
+            <div class="label">فكرة سريعة</div>
+            <div class="value" id="goalTip">جزء بسيط خير من تأجيل كبير</div>
+          </div>
+        </div>
+      </div>
+      <div class="info-flip" id="infoCharityFlip">
+        <div class="card-inner">
+          <div class="card-face front">
+            <div class="label">إنجازات اليوم</div>
+            <div class="value"><span id="doneCountTop">0</span> مهام</div>
+          </div>
+          <div class="card-face back">
+            <div class="label">المهام</div>
+            <div class="value">فجر، قرآن، دعاء، صدقة، صلة رحم، تدبر</div>
+          </div>
+        </div>
+      </div>
+      <div class="info-flip">
+        <div class="card-inner">
+          <div class="card-face front">
+            <div class="label">أيام الختمة</div>
+            <div class="value"><span id="quranDaysTop">0</span> من 30</div>
+          </div>
+          <div class="card-face back">
+            <div class="label">إلهام القرآن</div>
+            <div class="value" id="quranTip">اقرأ بتدبر ولو صفحة</div>
+          </div>
+        </div>
+      </div>
+      <div class="info-flip">
+        <div class="card-inner">
+          <div class="card-face front">
+            <div class="label">أعمال خير</div>
+            <div class="value"><span id="charityCountTop">0</span> أعمال</div>
+          </div>
+          <div class="card-face back">
+            <div class="label">إلهام العطاء</div>
+            <div class="value" id="charityTip">صدقة سر تفتح أبوابا</div>
+          </div>
+        </div>
+      </div>
+      <div class="info-flip">
+        <div class="card-inner">
+          <div class="card-face front">
+            <div class="label">دعاء اليوم</div>
+            <div class="value" id="todayDua">اللهم إنك عفو تحب العفو فاعفُ عنا</div>
+          </div>
+          <div class="card-face back">
+            <div class="label">دعاء إضافي</div>
+            <div class="value" id="duaExtra">اللهم تقبل منا الصيام والقيام</div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <header>
+      <div class="hero">
+        <h1>رمضان المبارك | طريق النور</h1>
+        <p>تطبيق بسيط يلهمك بأنشطة يومية، أعمال خير، قراءة قرآن، صدقة وزكاة، وقصص ومواعظ. اجعل كل يوم خطوة نور جديدة.</p>
+        <div class="stats">
+          <div class="stat stat-flip" id="heroDoneFlip">
+            <div class="stat-inner">
+              <div class="stat-face front"><b id="doneCount">0</b>منجز اليوم</div>
+              <div class="stat-face back" id="heroDoneBack">مهام اليوم الأساسية</div>
+            </div>
+          </div>
+          <div class="stat stat-flip" id="heroQuranFlip">
+            <div class="stat-inner">
+              <div class="stat-face front"><b id="quranDays">0</b>أيام ختمة</div>
+              <div class="stat-face back" id="heroQuranBack">ثباتك في الورد اليومي</div>
+            </div>
+          </div>
+          <div class="stat stat-flip" id="heroCharityFlip">
+            <div class="stat-inner">
+              <div class="stat-face front"><b id="charityCount">0</b>أعمال خير</div>
+              <div class="stat-face back" id="heroCharityBack">القليل المستمر بركة</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="lantern">
+        <h2>نور اليوم</h2>
+        <ul id="lanternList">
+          <li>
+            <div class="lantern-card">
+              <div class="card-inner">
+                <div class="card-face front" id="lanternFront1">--</div>
+                <div class="card-face back" id="lanternBack1">--</div>
+              </div>
+            </div>
+          </li>
+          <li>
+            <div class="lantern-card">
+              <div class="card-inner">
+                <div class="card-face front" id="lanternFront2">--</div>
+                <div class="card-face back" id="lanternBack2">--</div>
+              </div>
+            </div>
+          </li>
+          <li>
+            <div class="lantern-card">
+              <div class="card-inner">
+                <div class="card-face front" id="lanternFront3">--</div>
+                <div class="card-face back" id="lanternBack3">--</div>
+              </div>
+            </div>
+          </li>
+          <li>
+            <div class="lantern-card">
+              <div class="card-inner">
+                <div class="card-face front" id="lanternFront4">--</div>
+                <div class="card-face back" id="lanternBack4">--</div>
+              </div>
+            </div>
+          </li>
+        </ul>
+      </div>
+    </header>
+
+    <section class="section">
+      <h3>خطة اليوم المتوازن</h3>
+      <div class="checklist" id="dailyChecklist">
+        <label class="item"><input type="checkbox" data-key="fajr"><span id="dailyText1">صلاة الفجر + أذكار الصباح</span></label>
+        <label class="item"><input type="checkbox" data-key="quran"><span id="dailyText2">ورد قرآن (نصف حزب أو حسب الاستطاعة)</span></label>
+        <label class="item"><input type="checkbox" data-key="dua"><span id="dailyText3">دعاء مركّز لثلاثة أشخاص</span></label>
+        <label class="item"><input type="checkbox" data-key="charity"><span id="dailyText4">صدقة ولو يسيرة</span></label>
+        <label class="item"><input type="checkbox" data-key="family"><span id="dailyText5">صلة رحم أو رسالة طيبة</span></label>
+        <label class="item"><input type="checkbox" data-key="reflection"><span id="dailyText6">لحظة تدبر ومراجعة النفس</span></label>
+      </div>
+      <div class="progress"><span id="dailyProgress"></span></div>
+    </section>
+
+    <section class="section">
+      <h3>ورد القرآن وختمة الشهر</h3>
+      <p class="pill">اختر يومك لتتبع الختمة. اضغط اليوم لإكماله.</p>
+      <div class="quran-plan" id="quranPlan"></div>
+      <div class="note" style="margin-top:12px;">
+        تذكير: يمكن أن تكون الختمة جماعية مع الأسرة أو الأصدقاء. المهم الثبات ولو بقراءة يسيرة.
+      </div>
+    </section>
+
+    <section class="section">
+      <h3>أعمال الخير والصدقة</h3>
+      <div class="grid" id="charityGrid">
+        <div class="card">
+          <div class="card-inner">
+            <div class="card-face front">
+              <h4>إطعام صائم</h4>
+              <p>تحضير وجبة أو المساهمة فيها ولو بشيء بسيط.</p>
+              <span class="card-hint">انقر أو مرر للمزيد</span>
+            </div>
+            <div class="card-face back">
+              <h4>فكرة تطبيقية</h4>
+              <p>اتفق مع صديقك على تجهيز وجبات مشتركة، وزعها قبل أذان المغرب بوقت كاف.</p>
+            </div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-inner">
+            <div class="card-face front">
+              <h4>سقيا الماء</h4>
+              <p>عبوات ماء بارد في مسجد أو مكان عمل.</p>
+              <span class="card-hint">انقر أو مرر للمزيد</span>
+            </div>
+            <div class="card-face back">
+              <h4>فكرة تطبيقية</h4>
+              <p>ضع ملصقا لطيفا: \"اشرب وادعُ\" ليصبح العمل صدقة ودعاء معا.</p>
+            </div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-inner">
+            <div class="card-face front">
+              <h4>كفالة يتيم</h4>
+              <p>إسهام شهري أو حملة جماعية بالتنسيق مع جهة موثوقة.</p>
+              <span class="card-hint">انقر أو مرر للمزيد</span>
+            </div>
+            <div class="card-face back">
+              <h4>فكرة تطبيقية</h4>
+              <p>اجعلها صدقة جارية بنية التعليم أو الرعاية الصحية.</p>
+            </div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-inner">
+            <div class="card-face front">
+              <h4>تفريج كربة</h4>
+              <p>قضاء دين أو شراء احتياجات أساسية لمن يحتاج.</p>
+              <span class="card-hint">انقر أو مرر للمزيد</span>
+            </div>
+            <div class="card-face back">
+              <h4>فكرة تطبيقية</h4>
+              <p>ابدأ بقائمة احتياجات صغيرة: دواء، غذاء، أو فاتورة ضرورية.</p>
+            </div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-inner">
+            <div class="card-face front">
+              <h4>صدقة علم</h4>
+              <p>مشاركة درس نافع أو مساعدة طالب على التعلم.</p>
+              <span class="card-hint">انقر أو مرر للمزيد</span>
+            </div>
+            <div class="card-face back">
+              <h4>فكرة تطبيقية</h4>
+              <p>اختر مهارة واحدة تدرّسها أسبوعيا عبر لقاء قصير.</p>
+            </div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-inner">
+            <div class="card-face front">
+              <h4>إصلاح ذات البين</h4>
+              <p>كلمة طيبة تجمع القلوب وتزيل الشحناء.</p>
+              <span class="card-hint">انقر أو مرر للمزيد</span>
+            </div>
+            <div class="card-face back">
+              <h4>فكرة تطبيقية</h4>
+              <p>ابدأ برسالة هادئة: \"نحتاج صفحة جديدة\" مع دعاء صادق.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="checklist" style="margin-top:12px;" id="charityChecklist">
+        <label class="item"><input type="checkbox" data-key="charity-1">تبرع نقدي صغير</label>
+        <label class="item"><input type="checkbox" data-key="charity-2">مساعدة جار أو عامل</label>
+        <label class="item"><input type="checkbox" data-key="charity-3">مشاركة طعام الإفطار</label>
+      </div>
+    </section>
+
+    <section class="section">
+      <h3>الزكاة والصدقة المنظمة</h3>
+      <div class="grid">
+        <div class="card">
+          <div class="card-inner">
+            <div class="card-face front">
+              <h4>نية وتنظيم</h4>
+              <p>حدد قيمة الزكاة بالتعاون مع جهة شرعية موثوقة، وسجل مقدار ما دفعته.</p>
+              <span class="card-hint">انقر أو مرر للمزيد</span>
+            </div>
+            <div class="card-face back">
+              <h4>نقطة مهمة</h4>
+              <p>النصاب والحول يختلفان حسب نوع المال، فاحرص على مراجعة الحساب بدقة.</p>
+            </div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-inner">
+            <div class="card-face front">
+              <h4>جدول شهري للصدقة</h4>
+              <p>قسم الصدقة على 4 أسابيع لتستمر بركة العطاء طوال الشهر.</p>
+              <span class="card-hint">انقر أو مرر للمزيد</span>
+            </div>
+            <div class="card-face back">
+              <h4>نقطة مهمة</h4>
+              <p>الاستمرار القليل أفضل من الاندفاع ثم الانقطاع.</p>
+            </div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-inner">
+            <div class="card-face front">
+              <h4>مستحقون حولك</h4>
+              <p>ابحث عن حالات موثوقة قريبة: أقارب محتاجون، أسر متعففة، طلاب علم.</p>
+              <span class="card-hint">انقر أو مرر للمزيد</span>
+            </div>
+            <div class="card-face back">
+              <h4>نقطة مهمة</h4>
+              <p>تأكد من الخصوصية والستر عند المساعدة قدر الإمكان.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="note" style="margin-top:12px;">
+        تنبيه: تفاصيل الزكاة تختلف حسب المال والنصاب والحول. استشر جهة شرعية موثوقة لضبط الحساب بدقة.
+      </div>
+    </section>
+
+    <section class="section">
+      <h3>قصص وعبر ومواعظ</h3>
+      <div class="stories">
+        <div class="story">
+          <h4>قصة الصدقة السرية</h4>
+          <p>رجل كان يتصدق في الخفاء حتى صار الناس يذكرون أثر كرمه دون أن يعرفوا اسمه. العبرة: الإخلاص سر البركة.</p>
+        </div>
+        <div class="story">
+          <h4>قصة كلمة طيبة</h4>
+          <p>شخص حزين تغير يومه بكلمة دعم صادقة. العبرة: كلمة واحدة قد تفتح أبوابا من الطمأنينة.</p>
+        </div>
+        <div class="story">
+          <h4>قصة ختمة العائلة</h4>
+          <p>أسرة خصصت 20 دقيقة بعد التراويح للقراءة المشتركة، فصار الشهر موسما للوِصال. العبرة: القليل المستمر يصنع أثرا كبيرا.</p>
+        </div>
+        <div class="story">
+          <h4>موعظة الوقت</h4>
+          <p>الصائم لا يقيس اليوم بعدد الساعات، بل بعدد اللحظات التي امتلأت ذكرا وخيرا.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <h3>مفكرة النوايا والدعاء</h3>
+      <div class="grid">
+        <div class="card">
+          <div class="card-inner">
+            <div class="card-face front">
+              <h4>نية اليوم</h4>
+              <p>ضع نية واضحة: "أريد أن أكون أرحم، أهدأ، أقرب".</p>
+              <span class="card-hint">انقر أو مرر للمزيد</span>
+            </div>
+            <div class="card-face back">
+              <h4>اقتراح</h4>
+              <p>اكتب نيتك في ورقة صغيرة وضعها قرب سجادتك.</p>
+            </div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-inner">
+            <div class="card-face front">
+              <h4>دعاء للأهل</h4>
+              <p>خصص دعاء ثابتا للأهل والأصدقاء، ومع كل إفطار ذكر أسمائهم.</p>
+              <span class="card-hint">انقر أو مرر للمزيد</span>
+            </div>
+            <div class="card-face back">
+              <h4>اقتراح</h4>
+              <p>اختر ثلاثة أسماء يوميا لتجديد القلب والتركيز.</p>
+            </div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-inner">
+            <div class="card-face front">
+              <h4>دعاء للأمة</h4>
+              <p>دعاء شامل للخير والسلام والفرج للمحتاجين في كل مكان.</p>
+              <span class="card-hint">انقر أو مرر للمزيد</span>
+            </div>
+            <div class="card-face back">
+              <h4>اقتراح</h4>
+              <p>اجعل الدعاء في الثلث الأخير من الليل إن تيسر.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="footer">كل عام وأنتم بخير، تقبل الله منا ومنكم صالح الأعمال.<br><a href="https://www.udemy.com/user/mohamed-ansary-4/" target="_blank" rel="noopener" style="color: inherit; text-decoration: none;">INSPIRED BY MOHAMED ANSARY</a></div>
+  </div>
+  <div class="ticker bottom">
+    <div class="ticker-track">
+      <span><i class="ticker-dot"></i>نية اليوم: الإخلاص</span>
+      <span><i class="ticker-dot"></i>ذكر اليوم: استغفار 100 مرة</span>
+      <span><i class="ticker-dot"></i>عمل خير: إفطار صائم أو سقيا ماء</span>
+      <span><i class="ticker-dot"></i>دعاء: اللهم إنك عفو تحب العفو فاعفُ عنا</span>
+    </div>
+  </div>
+
+  <script>
+    const dailyChecklist = document.getElementById('dailyChecklist');
+    const charityChecklist = document.getElementById('charityChecklist');
+    const dailyProgress = document.getElementById('dailyProgress');
+    const doneCount = document.getElementById('doneCount');
+    const charityCount = document.getElementById('charityCount');
+    const doneCountTop = document.getElementById('doneCountTop');
+    const charityCountTop = document.getElementById('charityCountTop');
+    const quranDaysTop = document.getElementById('quranDaysTop');
+    const todayDate = document.getElementById('todayDate');
+    const todayReminder = document.getElementById('todayReminder');
+    const todayGoal = document.getElementById('todayGoal');
+    const goalTip = document.getElementById('goalTip');
+    const quranTip = document.getElementById('quranTip');
+    const charityTip = document.getElementById('charityTip');
+    const todayDua = document.getElementById('todayDua');
+    const duaExtra = document.getElementById('duaExtra');
+    const heroDoneBack = document.getElementById('heroDoneBack');
+    const heroQuranBack = document.getElementById('heroQuranBack');
+    const heroCharityBack = document.getElementById('heroCharityBack');
+
+    const storeKey = 'ramadan-app-v1';
+    const state = JSON.parse(localStorage.getItem(storeKey) || '{}');
+
+    function syncCheckboxes(container, prefix) {
+      const boxes = container.querySelectorAll('input[type="checkbox"]');
+      boxes.forEach((box) => {
+        const key = prefix + box.dataset.key;
+        box.checked = !!state[key];
+        box.addEventListener('change', () => {
+          state[key] = box.checked;
+          localStorage.setItem(storeKey, JSON.stringify(state));
+          updateStats();
+        });
+      });
+    }
+
+    function updateStats() {
+      const dailyBoxes = dailyChecklist.querySelectorAll('input[type="checkbox"]');
+      const charityBoxes = charityChecklist.querySelectorAll('input[type="checkbox"]');
+      const dailyDone = [...dailyBoxes].filter(b => b.checked).length;
+      const charityDone = [...charityBoxes].filter(b => b.checked).length;
+      doneCount.textContent = dailyDone;
+      doneCountTop.textContent = dailyDone;
+      charityCount.textContent = charityDone;
+      charityCountTop.textContent = charityDone;
+      const percent = dailyBoxes.length ? (dailyDone / dailyBoxes.length) * 100 : 0;
+      dailyProgress.style.width = percent.toFixed(0) + '%';
+    }
+
+    const quranPlan = document.getElementById('quranPlan');
+    const totalDays = 30;
+    const quranKeyPrefix = 'quran-day-';
+    const dayMessages = [
+      "جدد نيتك اليوم، فالله يرى القلب قبل العمل.",
+      "ابتسامة صادقة قد تكون صدقة لا تنسى.",
+      "اختر دعاء واحدا وكرره بإخلاص.",
+      "صِل رحما اليوم ولو برسالة قصيرة.",
+      "قل شكرا لمن يخدمك، فالكلمة الطيبة نور.",
+      "خصص دقيقة استغفار مع حضور قلب.",
+      "اقرأ صفحة بتدبر لا بعجلة.",
+      "شارك طعاما ولو لقمة.",
+      "ارفع همّك عن غيرك بكلمة طمأنينة.",
+      "افتح باب خير صغير يغير يومك.",
+      "اجعل صمتك ذكرا لا فراغا.",
+      "صل ركعتين شكرا لله.",
+      "اعفُ عمن أساء إليك واحتسب الأجر.",
+      "علّم طفلا آية أو دعاء قصيرا.",
+      "ازرع عادة قراءة ثابتة ولو قليلا.",
+      "اطلب العفو ممن أخطأت بحقه.",
+      "ساعد محتاجا بعلمك أو خبرتك.",
+      "اقرأ وردك قبل الانشغال بالدنيا.",
+      "خفف عن نفسك بلحظة تأمل.",
+      "ارفع الدعاء لأمة تحتاج الفرج.",
+      "أكرم ضيفا أو جارًا بما تيسر.",
+      "اجعل نيتك صافية في كل عمل.",
+      "انشر خيرا في مجموعة أو صديق.",
+      "راجع نفسك: ما الذي تريد تغييره؟",
+      "اهدِ ثواب قراءة لمن تحب.",
+      "اختم يومك بحمد واستغفار.",
+      "قوِّ علاقتك بالقرآن اليوم.",
+      "تصدق سرا، فالإخلاص بركة.",
+      "اعمل خيرا بلا انتظار مقابل.",
+      "ادعُ لنفسك بالعافية والثبات."
+    ];
+
+
+    for (let i = 1; i <= totalDays; i++) {
+      const card = document.createElement('div');
+      card.className = 'day-card';
+      const key = quranKeyPrefix + i;
+      if (state[key]) card.classList.add('active');
+
+      const inner = document.createElement('div');
+      inner.className = 'card-inner';
+
+      const front = document.createElement('div');
+      front.className = 'card-face front';
+      front.style.backgroundImage = "none";
+      front.innerHTML = `
+        <div class="day-title">اليوم ${i}</div>
+        <div class="day-text">اضغط لتحديد إنجازك في القراءة.</div>
+        <div class="day-hint">انقر أو مرر للمزيد</div>
+      `;
+
+      const back = document.createElement('div');
+      back.className = 'card-face back';
+      back.innerHTML = `
+        <div class="day-title">نفحة اليوم</div>
+        <div class="day-text">${dayMessages[i - 1]}</div>
+      `;
+
+      inner.appendChild(front);
+      inner.appendChild(back);
+      card.appendChild(inner);
+
+      card.addEventListener('click', () => {
+        state[key] = !state[key];
+        card.classList.toggle('active');
+        card.classList.add('zoomed');
+        setTimeout(() => card.classList.remove('zoomed'), 2000);
+        localStorage.setItem(storeKey, JSON.stringify(state));
+        updateQuranStats();
+      });
+
+      quranPlan.appendChild(card);
+    }
+
+    function updateQuranStats() {
+      let count = 0;
+      for (let i = 1; i <= totalDays; i++) {
+        if (state[quranKeyPrefix + i]) count++;
+      }
+      document.getElementById('quranDays').textContent = count;
+      quranDaysTop.textContent = count;
+    }
+
+    syncCheckboxes(dailyChecklist, 'daily-');
+    syncCheckboxes(charityChecklist, 'charity-');
+    updateStats();
+    updateQuranStats();
+    todayDate.textContent = new Date().toLocaleDateString('ar-EG', {
+      weekday: 'long',
+      year: 'numeric',
+      month: 'long',
+      day: 'numeric'
+    });
+    const dayKey = new Date().toISOString().slice(0, 10);
+    const dayIndex = (new Date(dayKey).getTime() / 86400000) % 30;
+    const goals = [
+      "ورد قرآن + صدقة صغيرة",
+      "صلاة بخشوع + ذكر بعد الصلاة",
+      "صلة رحم + دعاء صادق",
+      "إطعام صائم + استغفار",
+      "قراءة صفحة بتدبر + صدقة سر",
+      "بر الوالدين + كلمة طيبة",
+      "قيام ركعتين + دعاء للأمة",
+      "مساعدة محتاج + شكر نعمة",
+      "تلاوة قصيرة + استغفار 100 مرة",
+      "إحسان للجيران + دعاء خاص",
+      "تبسم في وجه الناس + ذكر",
+      "ختم ورد ثابت + صلة رحم",
+      "زيارة مريض + دعاء شفاء",
+      "ستر محتاج + صدقة خفية",
+      "تعليم آية + دعاء بالثبات",
+      "تفريج كربة + استغفار",
+      "صلاة الضحى + شكر",
+      "ختم جزء من القرآن + دعاء",
+      "قضاء حاجة + دعاء فرج",
+      "إطعام مسكين + ذكر الله",
+      "مراجعة النفس + توبة",
+      "مسامحة قلب + دعاء",
+      "سقيا ماء + حمد",
+      "صلة رحم + استغفار",
+      "قراءة تفسير آية + ذكر",
+      "تطوع بخدمة + دعاء",
+      "دعوة خير + قراءة",
+      "التخفيف عن غيرك + ذكر",
+      "اجتهاد في الدعاء + قرآن",
+      "خلوة ذكر + شكر"
+    ];
+    const reminders = [
+      "ذكر الله يطمئن القلب",
+      "الإخلاص سر القبول",
+      "اجعل نيتك خالصة",
+      "الكلمة الطيبة صدقة",
+      "الاستغفار مفتاح الفرج",
+      "الرحمة تسبق الغضب",
+      "الثبات أعظم الهدايا",
+      "القليل الدائم مبارك",
+      "القرآن حياة القلوب",
+      "الدعاء سلاح المؤمن",
+      "الستر على الناس أجر",
+      "التوبة بداية جديدة",
+      "الصدق يفتح الأبواب",
+      "التواضع رفعة",
+      "الصبر ضياء",
+      "الشكر زيادة",
+      "العفو قوة",
+      "الرفق جميل",
+      "الرحمة بركة",
+      "الذكر نور",
+      "قيام الليل قرب",
+      "صلة الرحم رزق",
+      "الصدقة دفع للبلاء",
+      "التدبر حياة",
+      "النية تجارة",
+      "الخير يعود لصاحبه",
+      "الدعاء حاضر في كل وقت",
+      "الصدق مع الله راحة",
+      "عطاء قليل خير",
+      "استمر ولا تنقطع"
+    ];
+    const goalTips = [
+      "جزء بسيط خير من تأجيل كبير",
+      "قسّم الهدف إلى خطوات صغيرة",
+      "ابدأ الآن ولو لدقيقة",
+      "اكتب نيتك لتثبتها",
+      "شارك الهدف مع شخص قريب",
+      "ضع منبها لطاعة محددة",
+      "النية الصادقة تثقل الميزان",
+      "ابتعد عن المشتتات",
+      "استعن بالدعاء على الثبات",
+      "اختم اليوم بمراجعة بسيطة"
+    ];
+    const quranTips = [
+      "اقرأ بتدبر ولو صفحة",
+      "ربط القراءة بالصلاة يزيد الثبات",
+      "ضع علامة لآخر آية قرأتها",
+      "استمع لتلاوة تعينك على التدبر",
+      "اختر سورة تحبها اليوم"
+    ];
+    const charityTips = [
+      "صدقة سر تفتح أبوابا",
+      "ابدأ بالقريبين منك",
+      "البسمة صدقة لا تُنسى",
+      "المساعدة بالوقت خير كبير",
+      "القليل المستمر هو الأفضل"
+    ];
+    const duas = [
+      "اللهم إنك عفو تحب العفو فاعفُ عنا",
+      "اللهم تقبل منا الصيام والقيام",
+      "اللهم ثبت قلوبنا على طاعتك",
+      "اللهم أصلح لنا شأننا كله",
+      "اللهم اغفر لنا ولوالدينا",
+      "اللهم ارزقنا الإخلاص والقبول",
+      "اللهم اجعل القرآن ربيع قلوبنا",
+      "اللهم فرّج هم المهمومين",
+      "اللهم اشفِ مرضانا ومرضى المسلمين",
+      "اللهم ارحم موتانا وموتى المسلمين"
+    ];
+    const extraDuas = [
+      "اللهم زدنا قربا منك",
+      "اللهم ارزقنا حسن الخاتمة",
+      "اللهم اجعلنا من عتقائك من النار",
+      "اللهم اجعلنا مفاتيح للخير",
+      "اللهم ارزقنا الصدق في القول والعمل",
+      "اللهم اهدِنا واهدِ بنا",
+      "اللهم بارك لنا في أوقاتنا",
+      "اللهم تقبل دعاءنا برحمتك",
+      "اللهم اجعلنا من الذاكرين الشاكرين",
+      "اللهم أصلح أحوالنا"
+    ];
+    const heroDoneNotes = [
+      "مهام اليوم الأساسية",
+      "كل إنجاز يقربك",
+      "ثبات اليوم هو الفوز",
+      "ابدأ بخطوة واحدة",
+      "نيات صغيرة.. أجر كبير"
+    ];
+    const heroQuranNotes = [
+      "ثباتك في الورد اليومي",
+      "القرآن حياة القلوب",
+      "اقرأ بتدبر وطمأنينة",
+      "الاستمرار مفتاح الختمة",
+      "صفحة اليوم خير كثير"
+    ];
+    const heroCharityNotes = [
+      "القليل المستمر بركة",
+      "صدقة اليوم نور",
+      "ساعد قدر استطاعتك",
+      "عطاءك يفتح الأبواب",
+      "الخير يعود لصاحبه"
+    ];
+
+    const index30 = ((dayIndex % 30) + 30) % 30;
+    const index10 = index30 % 10;
+    const index5 = index30 % 5;
+    todayReminder.textContent = reminders[index30];
+    todayGoal.textContent = goals[index30];
+    goalTip.textContent = goalTips[index10];
+    quranTip.textContent = quranTips[index5];
+    charityTip.textContent = charityTips[index5];
+    todayDua.textContent = duas[index10];
+    duaExtra.textContent = extraDuas[index10];
+    if (heroDoneBack) heroDoneBack.textContent = heroDoneNotes[index5];
+    if (heroQuranBack) heroQuranBack.textContent = heroQuranNotes[index5];
+    if (heroCharityBack) heroCharityBack.textContent = heroCharityNotes[index5];
+
+    const lanternPairs = [
+      ["ابدأ اليوم بنية صادقة وذكر قصير.", "Start your day with a sincere intention and a brief remembrance."],
+      ["خفف عن من حولك بابتسامة أو كلمة طيبة.", "Lighten others with a smile or a kind word."],
+      ["ضع هدفا صغيرا يمكن تحقيقه اليوم.", "Set a small goal you can accomplish today."],
+      ["اجعل الدعاء خيطا يربط ساعات يومك.", "Let supplication be the thread that ties your hours together."],
+      ["اختر آية واحدة تتأمل معناها.", "Choose one verse and reflect on its meaning."],
+      ["اجعل وقتك أثمن ما تهديه.", "Treat your time as your most valuable gift."],
+      ["اربط قراءة القرآن بوقت ثابت.", "Tie your Quran reading to a fixed time."],
+      ["شارك خيرا بسيطا بلا انتظار.", "Share a small good deed without expecting return."],
+      ["لا تؤجل التوبة؛ ابدأ الآن.", "Do not delay repentance; begin now."],
+      ["قل الحمد لله في كل حال.", "Say 'Alhamdulillah' in every circumstance."],
+      ["اذكر من تحب بدعوة صادقة.", "Remember someone you love with a sincere prayer."],
+      ["اجعل لسانك رطبا بالذكر.", "Keep your tongue moist with remembrance."],
+      ["ابتسم في وجه من تقابل.", "Smile at everyone you meet."],
+      ["خصص دقيقة للتنفس والتأمل.", "Take a minute for breathing and reflection."],
+      ["اجعل الدعاء في أوقات الإجابة.", "Make supplication at times of acceptance."],
+      ["اقرأ صفحة بتدبر لا بعجلة.", "Read a page with reflection, not haste."],
+      ["أطفئ الهاتف واهدأ قلبك.", "Turn off the phone and calm your heart."],
+      ["ابدأ بالسلام قبل الكلام.", "Begin with peace before speaking."],
+      ["امسح على رأس يتيم إن استطعت.", "If you can, comfort an orphan."],
+      ["لا تنس ذكر الوالدين بالدعاء.", "Do not forget to pray for your parents."],
+      ["تصدق بسرية قدر الاستطاعة.", "Give charity in secret as much as you can."],
+      ["اجعل مساءك ختام خير.", "End your evening with goodness."],
+      ["حافظ على صلاة الجماعة إن تيسر.", "Maintain congregational prayer if possible."],
+      ["اقرأ دعاء الإفطار بتأن.", "Recite the iftar dua calmly."],
+      ["ساعد محتاجا بكلمة أو فعل.", "Help someone in need with a word or act."],
+      ["ثبت نيتك في كل عمل.", "Reaffirm your intention in every action."],
+      ["أكثر من الاستغفار بين الأعمال.", "Increase istighfar between tasks."],
+      ["اجعل ليلك أقرب إلى الله.", "Make your night closer to Allah."],
+      ["أحسن الظن بالله دوما.", "Always keep a good opinion of Allah."],
+      ["اختم يومك بالشكر.", "End your day with gratitude."]
+    ];
+
+    const startIndex = (index30 * 4) % lanternPairs.length;
+    const lanternSet = [
+      lanternPairs[startIndex % lanternPairs.length],
+      lanternPairs[(startIndex + 1) % lanternPairs.length],
+      lanternPairs[(startIndex + 2) % lanternPairs.length],
+      lanternPairs[(startIndex + 3) % lanternPairs.length]
+    ];
+    lanternSet.forEach((pair, idx) => {
+      const front = document.getElementById(`lanternFront${idx + 1}`);
+      const back = document.getElementById(`lanternBack${idx + 1}`);
+      if (front && back) {
+        front.textContent = pair[0];
+        back.textContent = pair[1];
+      }
+    });
+
+    const dailySets = [
+      ["صلاة الفجر + أذكار الصباح", "ورد قرآن (نصف حزب أو حسب الاستطاعة)", "دعاء مركّز لثلاثة أشخاص", "صدقة ولو يسيرة", "صلة رحم أو رسالة طيبة", "لحظة تدبر ومراجعة النفس"],
+      ["صلاة الفجر بخشوع", "قراءة صفحة بتدبر", "استغفار 100 مرة", "مساعدة محتاج", "كلمة طيبة لأحدهم", "مراجعة نية اليوم"],
+      ["السنن الرواتب", "ورد قرآن ثابت", "دعاء للأهل", "صدقة سر", "صلة رحم برسالة", "تأمل نعمة واحدة"],
+      ["قيام ركعتين", "قراءة سورة قصيرة", "دعاء للأمة", "إطعام صائم أو مشاركة طعام", "بر الوالدين", "محاسبة النفس"],
+      ["صلاة الضحى", "ورد قرآن بعد الفجر", "استغفار بعد العصر", "صدقة ماء", "زيارة مريض أو اتصال", "شكر نعمة"],
+      ["تلاوة ما تيسر", "حفظ آية", "دعاء بالثبات", "إحسان لجار", "إصلاح ذات البين", "نية خالصة"]
+    ];
+    const dailySet = dailySets[index30 % dailySets.length];
+    dailySet.forEach((text, idx) => {
+      const el = document.getElementById(`dailyText${idx + 1}`);
+      if (el) el.textContent = text;
+    });
+    document.getElementById('refreshLink').addEventListener('click', (e) => {
+      e.preventDefault();
+      location.reload();
+    });
+    document.getElementById('logoRefresh').addEventListener('click', (e) => {
+      e.preventDefault();
+      location.reload();
+    });
+    ['infoDoneFlip', 'infoQuranFlip', 'infoCharityFlip'].forEach((id) => {
+      const el = document.getElementById(id);
+      if (!el) return;
+      el.addEventListener('click', () => {
+        el.classList.toggle('flipped');
+      });
+    });
+    ['heroDoneFlip', 'heroQuranFlip', 'heroCharityFlip'].forEach((id) => {
+      const el = document.getElementById(id);
+      if (!el) return;
+      el.addEventListener('click', () => {
+        el.classList.toggle('flipped');
+      });
+    });
+  </script>
+</body>
+</html>
